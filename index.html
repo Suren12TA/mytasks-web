@@ -1,0 +1,264 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyTasks — Minimal Task Manager</title>
+    <style>
+        :root {
+            --bg-color: #FAF9F6;
+            --text-main: #1E1E1E;
+            --text-muted: #757575;
+            --border-color: #E0E0E0;
+            --accent-color: #1E1E1E;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            background: #FFFFFF;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        p.subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--accent-color);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 12px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .download-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .download-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .preview-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            margin: 48px 0;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        .preview-header {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .preview-header span {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+        }
+
+        .task-demo {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #F5F5F5;
+        }
+
+        .task-demo:last-child {
+            border-bottom: none;
+        }
+
+        .task-demo input[type="checkbox"] {
+            margin-top: 3px;
+            accent-color: var(--text-main);
+        }
+
+        .task-demo-text {
+            font-size: 14px;
+        }
+
+        .task-demo-text small {
+            display: block;
+            color: var(--text-muted);
+            font-size: 12px;
+            margin-top: 2px;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .spec-item {
+            background: #FFFFFF;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .spec-item strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .spec-item span {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        footer {
+            font-size: 12px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="badge">Android Native App</div>
+            <h1>MYTASKS</h1>
+            <p class="subtitle">Organización diaria sin distracciones. Creada con Jetpack Compose y arquitectura moderna para una experiencia fluida y minimalista.</p>
+            
+            <a href="MyTasks.apk" download="MyTasks.apk" class="download-btn" id="downloadBtn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                </svg>
+                Descargar APK
+            </a>
+        </header>
+
+        <section class="preview-card">
+            <div class="preview-header">
+                <span>VISTA PREVIA INTERACTIVA</span>
+            </div>
+            
+            <div class="task-demo">
+                <input type="checkbox" checked disabled>
+                <div class="task-demo-text completed">
+                    Review Wireframes
+                    <small>Checar pantallas de autenticación</small>
+                </div>
+            </div>
+            
+            <div class="task-demo">
+                <input type="checkbox" checked disabled>
+                <div class="task-demo-text completed">
+                    Update GitHub Repository
+                    <small>Subir últimos commits de Compose</small>
+                </div>
+            </div>
+
+            <div class="task-demo">
+                <input type="checkbox" disabled>
+                <div class="task-demo-text">
+                    Groceries
+                    <small>Comprar fruta y leche</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="specs">
+            <div class="spec-item">
+                <strong>100% Kotlin</strong>
+                <span>Jetpack Compose</span>
+            </div>
+            <div class="spec-item">
+                <strong>Offline-First</strong>
+                <span>Rápido y ligero</span>
+            </div>
+            <div class="spec-item">
+                <strong>Minimalista</strong>
+                <span>Sin anuncios ni ruido</span>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 MyTasks — Proyecto de Portafolio Android</p>
+        </footer>
+    </div>
+
+</body>
+</html>
+
+```
